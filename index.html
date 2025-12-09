@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №8 - Дослідження хеш-функцій</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Лабораторна робота №8</h1>
+      <h2>Дослідження хеш-функцій: RSAtoy та SHA-256</h2>
+
+      <div id="status" class="status"></div>
+
+      <section class="section">
+        <h3>1. Генерація RSA ключа</h3>
+        <button id="btnGenerateKey" class="btn">Generate RSA Key</button>
+        <div class="key-display">
+          <label>Public Key (PEM):</label>
+          <textarea
+            id="publicKeyPem"
+            readonly
+            placeholder="Публічний ключ з'явиться тут після генерації"
+          ></textarea>
+        </div>
+        <div class="key-display">
+          <label>Private Key (PEM) - тільки для перегляду:</label>
+          <textarea
+            id="privateKeyPem"
+            readonly
+            placeholder="Приватний ключ з'явиться тут після генерації"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>2. Вхідні дані для хешування</h3>
+        <div class="input-group">
+          <label>Текст:</label>
+          <textarea
+            id="inputText"
+            placeholder="Введіть текст для хешування (UTF-8)"
+          ></textarea>
+        </div>
+        <div class="input-group">
+          <label>Або виберіть файл:</label>
+          <input type="file" id="inputFile" />
+          <small
+            >Якщо вибрано файл, хешуються саме дані файлу (пріоритет над
+            текстом)</small
+          >
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>3. Обчислення хешів</h3>
+        <div class="button-group">
+          <button id="btnComputeRsaToy" class="btn">Compute RSAtoy Hash</button>
+          <button id="btnComputeSha256" class="btn">Compute SHA-256</button>
+          <button id="btnComputeBoth" class="btn btn-primary">
+            Compute Both
+          </button>
+        </div>
+        <div class="hash-display">
+          <label>RSAtoy Hash (hex):</label>
+          <textarea
+            id="rsaToyHash"
+            readonly
+            placeholder="RSAtoy хеш з'явиться тут"
+          ></textarea>
+        </div>
+        <div class="hash-display">
+          <label>SHA-256 Hash (hex):</label>
+          <textarea
+            id="sha256Hash"
+            readonly
+            placeholder="SHA-256 хеш з'явиться тут"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>4. Тестові дослідження</h3>
+
+        <div class="test-block">
+          <h4>4.1. Ефект лавини (Avalanche Test)</h4>
+          <p>Дослідження зміни хешу при зміні одного біта вхідних даних</p>
+          <button id="btnAvalanche" class="btn">Run Avalanche Test</button>
+          <textarea
+            id="avalancheResults"
+            readonly
+            placeholder="Результати тесту з'являться тут"
+          ></textarea>
+        </div>
+
+        <div class="test-block">
+          <h4>4.2. Пошук колізій (Collision Test) для RSAtoy</h4>
+          <p>Спроба знайти колізії для RSAtoy випадковими модифікаціями</p>
+          <div class="input-group">
+            <label>Кількість спроб:</label>
+            <input
+              type="number"
+              id="collisionAttempts"
+              value="5000"
+              min="100"
+              max="100000"
+              step="100"
+            />
+          </div>
+          <button id="btnCollision" class="btn">Run Collision Test</button>
+          <textarea
+            id="collisionResults"
+            readonly
+            placeholder="Результати пошуку колізій з'являться тут"
+          ></textarea>
+        </div>
+
+        <div class="test-block">
+          <h4>4.3. Швидкодія (Performance Test)</h4>
+          <p>Порівняння швидкодії RSAtoy та SHA-256 на різних обсягах даних</p>
+          <button id="btnPerformance" class="btn">Run Performance Test</button>
+          <textarea
+            id="performanceResults"
+            readonly
+            placeholder="Результати тесту швидкодії з'являться тут"
+          ></textarea>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
